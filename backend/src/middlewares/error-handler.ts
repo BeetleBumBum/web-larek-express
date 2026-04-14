@@ -1,48 +1,34 @@
 import { Request, Response, NextFunction } from 'express';
 import { isCelebrateError } from 'celebrate';
-import BadRequestError from '../errors/bad-request-error';
-import ConflictError from '../errors/conflict-error';
-import NotFoundError from '../errors/not-found-error';
+
+interface CustomError extends Error {
+  statusCode?: number;
+}
 
 const errorsHandler = (
-  error: Error,
+  error: CustomError,
   _req: Request,
   res: Response,
   _next: NextFunction,
-) => {
+): void => {
   if (isCelebrateError(error)) {
-    return res.status(400).send({
+    res.status(400).send({
       message: 'Ошибка валидации',
     });
+    return;
   }
 
-  if (error instanceof BadRequestError) {
-    return res.status(error.statusCode).send({
-      message: error.message,
-    });
-  }
-
-  if (error instanceof ConflictError) {
-    return res.status(error.statusCode).send({
-      message: error.message,
-    });
-  }
-
-  if (error instanceof NotFoundError) {
-    return res.status(error.statusCode).send({
-      message: error.message,
-    });
-  }
-
-  if (error instanceof Error && error.message.includes('E11000')) {
-    return res.status(409).send({
+  if (error.message.includes('E11000')) {
+    res.status(409).send({
       message: 'Товар с таким названием уже существует',
     });
+    return;
   }
 
-  return res.status(500).send({
-    message: 'Ошибка на сервере',
-  });
+  const statusCode = error.statusCode || 500;
+  const message = error.message || 'Ошибка на сервере';
+
+  res.status(statusCode).send({ message });
 };
 
 export default errorsHandler;

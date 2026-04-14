@@ -1,7 +1,7 @@
 {
   "name": "weblarek_backend",
   "version": "1.0.0",
-  "description": "< Добавьте описание проекта в свободной форме >",
+  "description": "Weblarek - backend part",
   "main": "dist/app.js",
   "scripts": {
     "lint": "npx eslint src/**/*.ts",
@@ -21,7 +21,6 @@
     "eslint": "^8.56.0",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-plugin-import": "^2.29.1",
-    "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.9.3"
   },
@@ -32,9 +31,7 @@
     "dotenv": "^17.4.0",
     "express": "^4.22.1",
     "express-winston": "^4.2.0",
-    "joi": "^18.1.2",
     "mongoose": "^8.23.0",
-    "validator": "^13.11.0",
     "winston": "^3.19.0"
   },
   "keywords": [],

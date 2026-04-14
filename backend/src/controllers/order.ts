@@ -55,9 +55,7 @@ const createOrder = async (
     }
 
     if (!Array.isArray(items) || items.length === 0) {
-      next(
-        new BadRequestError('Поле не является массивом или оно пустое'),
-      );
+      next(new BadRequestError('Поле не является массивом или оно пустое'));
       return;
     }
 
@@ -65,19 +63,20 @@ const createOrder = async (
 
     let totalSum = 0;
 
+    const products = await Promise.all(
+      items.map((productId) => Product.findById(productId)),
+    );
+
     for (let i = 0; i < items.length; i += 1) {
-      const productId = items[i];
-      const product = await Product.findById(productId);
+      const product = products[i];
 
       if (!product) {
-        next(new NotFoundError(`Товар не найден. ID: ${productId}`));
+        next(new NotFoundError(`Товар не найден. ID: ${items[i]}`));
         return;
       }
 
       if (product.price === null) {
-        next(
-          new BadRequestError(`Товар ${product.title} не имеет цены`),
-        );
+        next(new BadRequestError(`Товар ${product.title} не имеет цены`));
         return;
       }
 
@@ -85,9 +84,7 @@ const createOrder = async (
     }
 
     if (totalSum !== total) {
-      next(
-        new BadRequestError('Сумма заказа не совпадает с суммой товаров'),
-      );
+      next(new BadRequestError('Сумма заказа не совпадает с суммой товаров'));
       return;
     }
 

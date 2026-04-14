@@ -38,7 +38,6 @@ export const createProduct = async (
       description,
     });
     res.status(201).send(newProduct);
-    return;
   } catch (error) {
     if (error instanceof MongooseError.ValidationError) {
       next(new BadRequestError(error.message));
